@@ -93,13 +93,18 @@
   transition: border-color 360ms ease, background-position 550ms var(--home-ease);
 }
 
+.explore,
+.sectionLink {
+  --ifm-link-decoration: none;
+  --ifm-link-hover-decoration: none;
+  --ifm-link-hover-color: var(--ifm-font-color-base);
+}
+
 @media (hover: hover) {
   .explore:hover,
   .sectionLink:hover {
     border-color: color-mix(in srgb, var(--ifm-font-color-base) 38%, var(--site-glass-edge));
     background-position: right center;
-    color: var(--ifm-font-color-base);
-    text-decoration: none;
   }
 }
 

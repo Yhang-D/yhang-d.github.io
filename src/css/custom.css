@@ -59,6 +59,8 @@
 }
 
 .navbar {
+  --ifm-link-decoration: none;
+  --ifm-link-hover-decoration: none;
   padding-inline: clamp(16px, 4.7vw, 80px);
 }
 
