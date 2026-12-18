@@ -109,6 +109,29 @@
   padding-inline: .85rem;
 }
 
+@media (max-width: 996px) {
+  .navbar-sidebar {
+    opacity: 1;
+    transition: transform 280ms cubic-bezier(.32, .72, 0, 1), visibility 0s linear 280ms;
+  }
+
+  .navbar-sidebar__backdrop {
+    transition: opacity 220ms ease-out, visibility 0s linear 220ms;
+  }
+
+  .navbar-sidebar--show .navbar-sidebar,
+  .navbar-sidebar--show .navbar-sidebar__backdrop {
+    transition-delay: 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-sidebar,
+  .navbar-sidebar__backdrop {
+    transition: none;
+  }
+}
+
 .section-page {
   width: min(100% - 40px, 920px);
   margin-inline: auto;

@@ -1,5 +1,7 @@
 .home {
   --home-ease: cubic-bezier(.22, 1, .36, 1);
+  --section-lift: 10px;
+  --section-fade-time: 420ms;
   padding: 24px clamp(16px, 4.7vw, 80px) 72px;
 }
 
@@ -25,7 +27,6 @@
 .heroCopy {
   position: relative;
   z-index: 1;
-  animation: arrive 760ms var(--home-ease) both;
 }
 
 .heroCopy h1 {
@@ -92,12 +93,14 @@
   transition: border-color 360ms ease, background-position 550ms var(--home-ease);
 }
 
-.explore:hover,
-.sectionLink:hover {
-  border-color: color-mix(in srgb, var(--ifm-font-color-base) 38%, var(--site-glass-edge));
-  background-position: right center;
-  color: var(--ifm-font-color-base);
-  text-decoration: none;
+@media (hover: hover) {
+  .explore:hover,
+  .sectionLink:hover {
+    border-color: color-mix(in srgb, var(--ifm-font-color-base) 38%, var(--site-glass-edge));
+    background-position: right center;
+    color: var(--ifm-font-color-base);
+    text-decoration: none;
+  }
 }
 
 .portraitStage {
@@ -113,7 +116,6 @@
     inset 0 1px 2px var(--site-glass-highlight),
     inset 0 -3px 5px var(--site-glass-shade),
     0 24px 56px var(--site-glass-shadow);
-  animation: arrive 900ms 60ms var(--home-ease) both;
 }
 
 .portrait {
@@ -132,17 +134,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(html):has(.home) {
-    scroll-behavior: smooth;
-  }
-
   .sections[data-reveal-ready] .section {
-    transition: opacity 580ms ease-out, transform 740ms var(--home-ease);
+    transition: opacity var(--section-fade-time) ease-out, transform 560ms var(--home-ease);
   }
 
   .sections[data-reveal-ready] .section:not([data-revealed]):not(:focus-within) {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(var(--section-lift));
     transition: none;
   }
 
@@ -164,13 +162,10 @@
   transition: border-color 360ms ease, background-position 550ms var(--home-ease);
 }
 
-@keyframes arrive {
-  from {opacity: 0; transform: translateY(10px);}
-  to {opacity: 1; transform: translateY(0);}
-}
-
 @media (max-width: 700px) {
   .home {
+    --section-lift: 0px;
+    --section-fade-time: 280ms;
     padding-top: 14px;
   }
 
@@ -211,11 +206,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroCopy,
-  .portraitFrame {
-    animation: none;
-  }
-
   .explore,
   .sectionLink {
     transition: none;
